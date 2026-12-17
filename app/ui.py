@@ -1,6 +1,7 @@
 import html
 import inspect
 import warnings
+from typing import Any, cast
 
 import pandas as pd
 import plotly.express as px
@@ -24,6 +25,8 @@ MAX_BARS = 30
 MAX_PIE_SLICES = 8
 
 # Streamlit renamed use_container_width -> width="stretch". Support both.
+# Typed as dict[str, Any] so Pylance doesn't try to match it against Streamlit's overloads.
+STRETCH: dict[str, Any]
 if "width" in inspect.signature(st.button).parameters:
     STRETCH = {"width": "stretch"}
 else:
@@ -185,7 +188,7 @@ def prepare_df(rows) -> pd.DataFrame:
     for col in df.columns:
         if is_id_name(col) or df.empty:
             continue
-        converted = pd.to_numeric(df[col], errors="coerce")
+        converted = cast(pd.Series, pd.to_numeric(df[col], errors="coerce"))
         if converted.notna().all():
             df[col] = converted
 
@@ -238,7 +241,7 @@ def format_seconds(value) -> str:
 
 
 def group_small_slices(d: pd.DataFrame, names: str, values: str, keep: int) -> pd.DataFrame:
-    d = d.groupby(names, as_index=False)[values].sum().sort_values(values, ascending=False)
+    d = cast(pd.DataFrame, d.groupby(names, as_index=False)[values].sum()).sort_values(values, ascending=False)
     if len(d) > keep:
         other = d[values].iloc[keep - 1:].sum()
         d = pd.concat([d.head(keep - 1), pd.DataFrame({names: ["Other"], values: [other]})], ignore_index=True)
@@ -289,24 +292,24 @@ def render_chart(df: pd.DataFrame, rid: int):
     all_cols = df.columns.tolist()
     with st.expander("Chart options", expanded=True):
         c1, c2, c3, c4 = st.columns(4)
-        chart_type = c1.selectbox("Chart type", chart_options, index=chart_options.index(default_chart), key=f"ct_{rid}")
-        x_col = c2.selectbox("X-axis / category", all_cols, index=all_cols.index(default_x), key=f"x_{rid}")
-        y_col = c3.selectbox("Value", measures, index=measures.index(default_y), key=f"y_{rid}")
+        chart_type = cast(str, c1.selectbox("Chart type", chart_options, index=chart_options.index(default_chart), key=f"ct_{rid}"))
+        x_col = cast(str, c2.selectbox("X-axis / category", all_cols, index=all_cols.index(default_x), key=f"x_{rid}"))
+        y_col = cast(str, c3.selectbox("Value", measures, index=measures.index(default_y), key=f"y_{rid}"))
         group_options = ["None"] + [c for c in cat_cols if c != x_col]
-        group_col = c4.selectbox(
+        group_col = cast(str, c4.selectbox(
             "Split by",
             group_options,
             key=f"g_{rid}",
             disabled=chart_type in ("Pie", "Histogram") or len(group_options) == 1,
             help="Draw one series per value of this column.",
-        )
+        ))
     color = None if group_col == "None" or chart_type in ("Pie", "Histogram") else group_col
 
     plot_df = df.copy()
     note = None
     x_is_ordered = is_datetime64_any_dtype(plot_df[x_col]) or is_numeric_dtype(plot_df[x_col])
 
-    common = dict(template=plotly_template(), color_discrete_sequence=PALETTE)
+    common: dict[str, Any] = dict(template=plotly_template(), color_discrete_sequence=PALETTE)
 
     if chart_type == "Line":
         if x_is_ordered:
