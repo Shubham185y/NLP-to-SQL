@@ -36,7 +36,9 @@ An AI-powered analytics application that converts natural-language questions int
 | Database Containerization | Docker Compose |
 
 ## Architecture
+## Architecture Overview
 
+![NL-to-SQL Analytics Copilot Architecture](docs/architecture.png)
 The application follows a pipeline that transforms a natural-language question into a validated SQL query and returns analytical results.
 
 ```text
