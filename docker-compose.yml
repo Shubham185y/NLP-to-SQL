@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: nl2sql-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nl2sql
+      POSTGRES_USER: nl2sql_user
+      POSTGRES_PASSWORD: nl2sql_password
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nl2sql_user -d nl2sql"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
