@@ -215,3 +215,29 @@ def process_question(question: str) -> dict:
         "row_count": len(results),
         "processing_time": round(total_time, 3),
     }
+
+
+def process_predefined_question(question: str) -> dict:
+    """Execute a predefined SQL query without calling the LLM."""
+    from app.core.predefined_queries import PREDEFINED_QUERIES
+
+    start_time = time.perf_counter()
+
+    if question not in PREDEFINED_QUERIES:
+        raise ValueError("Unknown predefined question.")
+
+    sql = PREDEFINED_QUERIES[question]
+
+    log_event("Executing predefined SQL query without LLM generation")
+
+    results = execute_query(sql)
+
+    total_time = time.perf_counter() - start_time
+
+    return {
+        "question": question,
+        "sql": sql,
+        "results": results,
+        "row_count": len(results),
+        "processing_time": round(total_time, 3),
+    }
