@@ -1,5 +1,6 @@
 import html
 import inspect
+import os
 import warnings
 from typing import Any, cast
 
@@ -12,7 +13,10 @@ from pandas.api.types import is_datetime64_any_dtype, is_numeric_dtype
 # ---------------------------------------------------------
 # 0. CONSTANTS & COMPAT
 # ---------------------------------------------------------
-DEFAULT_API_URL = "http://127.0.0.1:8000/query"
+DEFAULT_API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000/query",
+)
 SAMPLE_PROMPTS = [
     "Total spending by category",
     "Monthly transaction volume trend",
