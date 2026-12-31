@@ -3,7 +3,7 @@ import Chart from "./Chart";
 import type { ApiResponse, Result, Row, TableData } from "./types";
 import { fmt, pretty } from "./utils";
 
-
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? "";
 const loadHistory = (): string[] => {
   try { return JSON.parse(localStorage.getItem("history") ?? "[]") as string[]; } catch { return []; }
 };
@@ -23,7 +23,7 @@ function prepare(rows: Row[] = []): TableData {
 async function ask(question: string, path: string): Promise<ApiResponse> {
   let res: Response;
   try {
-    res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
+    res = await fetch(`${API_BASE_URL}${path}`, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }), signal: AbortSignal.timeout(60000) });
   } catch (e) {
     throw new Error(e instanceof Error && e.name === "TimeoutError"
@@ -50,7 +50,7 @@ export default function App() {
   const [samples, setSamples] = useState<string[]>([]);
 
 useEffect(() => {
-  fetch("/samples")
+  fetch(`${API_BASE_URL}/samples`)
     .then((res) => (res.ok ? res.json() : []))
     .then((list: string[]) => setSamples(list))
     .catch(() => setSamples([]));
