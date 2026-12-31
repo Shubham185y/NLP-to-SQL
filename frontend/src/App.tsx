@@ -49,12 +49,12 @@ export default function App() {
   }, [history]);
   const [samples, setSamples] = useState<string[]>([]);
 
-useEffect(() => {
-  fetch(`${API_BASE_URL}/samples`)
-    .then((res) => (res.ok ? res.json() : []))
-    .then((list: string[]) => setSamples(list))
-    .catch(() => setSamples([]));
-}, []);
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/samples`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: string[]) => setSamples(list))
+      .catch(() => setSamples([]));
+  }, []);
   async function run(text: string) {
     const q = text.trim();
     if (busy) return;
