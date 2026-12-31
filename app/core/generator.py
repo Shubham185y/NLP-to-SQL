@@ -54,8 +54,9 @@ SQL GENERATION RULES:
 
 6. Return only SQL without Markdown or explanations.
 
-7. Select only the columns explicitly requested or necessary
-   to answer the question. Do not include unnecessary ID columns.
+7. Select every column explicitly requested or clearly implied
+   by the user's question. Do not omit requested information.
+   Do not include unnecessary ID columns.
 
 8. For every requested grouping dimension, select that dimension
    and include the corresponding expression in GROUP BY.
@@ -108,8 +109,12 @@ SORTING AND LIMIT RULES:
     category, order by the fraudulent amount DESC, and apply LIMIT.
 
 25. When a LIMIT is used to select the highest, lowest,
-    latest, or earliest records, the appropriate ORDER BY
-    must be present before LIMIT.
+    latest, earliest, or top-ranked records, the appropriate
+    ORDER BY must be present before LIMIT.
+
+    For ranking or grouped aggregate questions, sort by the
+    requested aggregate metric in the requested direction.
+    Never omit an explicitly requested sorting direction.
 
 26. For year-based and month-based aggregations, group by
     the corresponding EXTRACT expression.
@@ -258,8 +263,16 @@ FINAL VERIFICATION BEFORE RETURNING SQL:
 - Is LIMIT present and correct?
 - Are unnecessary columns excluded?
 - Does the SQL answer the exact question?
+- Does SELECT include every requested output column?
+- Does ORDER BY match the requested sorting direction?
+- Does LIMIT return the requested number of records?
 
 Return only the SQL query.
+
+USER QUESTION:
+{question}
+
+Generate the PostgreSQL query that answers ONLY the user question above.
 
 SQL query:
 """

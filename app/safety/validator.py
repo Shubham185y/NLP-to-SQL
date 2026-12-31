@@ -1,6 +1,6 @@
 import sqlglot
 from sqlglot import exp
-from sqlglot.errors import ParseError
+from sqlglot.errors import ParseError, TokenError
 
 MAX_LIMIT = 1000
 
@@ -220,5 +220,5 @@ def validate_sql(sql: str) -> tuple[bool, str]:
 
         return True, "SQL query is valid."
 
-    except ParseError:
+    except (ParseError, TokenError):
         return False, "Invalid SQL syntax."

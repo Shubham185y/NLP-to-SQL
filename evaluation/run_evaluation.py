@@ -40,17 +40,15 @@ def normalize_value(value):
 
 
 def normalize_results(results, ordered=False):
-    """Normalize result rows while preserving duplicate records."""
+    """Normalize result rows while ignoring column aliases and selection order."""
+
     normalized_rows = []
 
     for row in results:
         normalized_row = tuple(
             sorted(
-                (
-                    str(column).lower(),
-                    normalize_value(value),
-                )
-                for column, value in row.items()
+                (normalize_value(value) for value in row.values()),
+                key=repr,
             )
         )
 

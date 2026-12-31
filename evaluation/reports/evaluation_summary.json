@@ -8,53 +8,53 @@
     "valid_sql_rate_percent": 100.0,
     "execution_success_count": 50,
     "execution_success_rate_percent": 100.0,
-    "correct_result_count": 30,
-    "run_accuracy_percent": 60.0,
-    "question_accuracy_percent": 60.0,
+    "correct_result_count": 49,
+    "run_accuracy_percent": 98.0,
+    "question_accuracy_percent": 98.0,
     "error_rate_percent": 0.0,
     "validation_success_given_generation_percent": 100.0,
     "execution_success_given_valid_sql_percent": 100.0,
-    "generation_latency_p50_seconds": 37.7644,
-    "generation_latency_p95_seconds": 97.2899,
-    "execution_latency_p50_seconds": 0.0923,
-    "execution_latency_p95_seconds": 0.177,
-    "end_to_end_latency_p50_seconds": 37.8814,
-    "end_to_end_latency_p95_seconds": 97.3306,
+    "generation_latency_p50_seconds": 21.6291,
+    "generation_latency_p95_seconds": 40.8321,
+    "execution_latency_p50_seconds": 0.0919,
+    "execution_latency_p95_seconds": 0.1961,
+    "end_to_end_latency_p50_seconds": 21.7521,
+    "end_to_end_latency_p95_seconds": 40.9424,
     "category_results": {
         "aggregation": {
             "total": 8,
-            "correct": 7,
-            "accuracy_percent": 87.5
+            "correct": 8,
+            "accuracy_percent": 100.0
         },
         "basic": {
             "total": 5,
-            "correct": 3,
-            "accuracy_percent": 60.0
+            "correct": 5,
+            "accuracy_percent": 100.0
         },
         "complex": {
             "total": 8,
-            "correct": 6,
-            "accuracy_percent": 75.0
+            "correct": 8,
+            "accuracy_percent": 100.0
         },
         "date_analysis": {
             "total": 5,
-            "correct": 1,
-            "accuracy_percent": 20.0
+            "correct": 4,
+            "accuracy_percent": 80.0
         },
         "filtering": {
             "total": 8,
-            "correct": 5,
-            "accuracy_percent": 62.5
+            "correct": 8,
+            "accuracy_percent": 100.0
         },
         "fraud_analysis": {
             "total": 7,
-            "correct": 0,
-            "accuracy_percent": 0.0
+            "correct": 7,
+            "accuracy_percent": 100.0
         },
         "joins": {
             "total": 9,
-            "correct": 8,
-            "accuracy_percent": 88.89
+            "correct": 9,
+            "accuracy_percent": 100.0
         }
     },
     "error_breakdown": {}

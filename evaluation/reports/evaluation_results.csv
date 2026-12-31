@@ -1,222 +1,228 @@
 question_id,run,category,difficulty,question,reference_sql,generated_sql,generation_success,error_stage,validation_passed,execution_success,accuracy,generation_latency_seconds,execution_latency_seconds,total_latency_seconds,error
-1,1,basic,easy,How many transactions are there?,SELECT COUNT(*) AS transaction_count FROM transactions LIMIT 100;,"SELECT COUNT(*) AS transaction_count
-FROM transactions
-LIMIT 100;",True,,True,True,True,22.8165,0.0379,22.9144,
-2,1,basic,easy,What is the total transaction amount?,SELECT SUM(amount) AS total_amount FROM transactions LIMIT 100;,"SELECT SUM(amount) AS total_amount
-FROM transactions
-LIMIT 100;",True,,True,True,True,21.9161,0.0564,22.0083,
-3,1,basic,easy,What is the average transaction amount?,SELECT AVG(amount) AS average_amount FROM transactions LIMIT 100;,"SELECT AVG(t.amount) AS average_amount
+1,1,basic,easy,How many transactions are there?,SELECT COUNT(*) AS transaction_count FROM transactions LIMIT 100;,SELECT COUNT(*) AS transaction_count FROM transactions t LIMIT 100;,True,,True,True,True,34.3436,0.0341,34.4376,
+2,1,basic,easy,What is the total transaction amount?,SELECT SUM(amount) AS total_amount FROM transactions LIMIT 100;,SELECT SUM(t.amount) AS total_amount FROM transactions t LIMIT 100;,True,,True,True,True,40.8321,0.0766,40.9424,
+3,1,basic,easy,What is the average transaction amount?,SELECT AVG(amount) AS average_amount FROM transactions LIMIT 100;,SELECT AVG(t.amount) AS average_amount FROM transactions t LIMIT 100;,True,,True,True,True,13.9954,0.0506,14.0795,
+4,1,basic,easy,How many legitimate transactions are there?,SELECT COUNT(*) AS transaction_count FROM transactions WHERE status = 'legitimate' LIMIT 100;,SELECT COUNT(*) AS transaction_count FROM transactions t WHERE t.status = 'legitimate' LIMIT 100;,True,,True,True,True,32.2562,0.0469,32.3335,
+5,1,basic,easy,How many fraudulent transactions are there?,SELECT COUNT(*) AS fraud_count FROM transactions WHERE status = 'fraud' LIMIT 100;,"SELECT COUNT(*) AS fraud_count
 FROM transactions t
-LIMIT 100;",True,,True,True,True,20.6947,0.0551,20.7866,
-4,1,basic,easy,How many legitimate transactions are there?,SELECT COUNT(*) AS transaction_count FROM transactions WHERE status = 'legitimate' LIMIT 100;,"SELECT COUNT(*) AS legitimate_transaction_count
-FROM transactions
-LIMIT 100;",True,,True,True,False,113.0479,0.0392,113.124,
-5,1,basic,easy,How many fraudulent transactions are there?,SELECT COUNT(*) AS fraud_count FROM transactions WHERE status = 'fraud' LIMIT 100;,SELECT COUNT(*) AS fraudulent_transaction_count FROM transactions WHERE status = 'fraud' LIMIT 100;,True,,True,True,False,49.3198,0.0513,49.4024,
+WHERE status = 'fraud'
+LIMIT 100;",True,,True,True,True,35.4239,0.0544,35.5116,
 6,1,filtering,easy,Show the 10 largest transactions with their amounts and dates.,"SELECT amount, transaction_date FROM transactions ORDER BY amount DESC LIMIT 10;","SELECT amount, transaction_date
 FROM transactions
 ORDER BY amount DESC
-LIMIT 10;",True,,True,True,True,37.7187,0.0863,37.8377,
-7,1,filtering,easy,Show the 10 most recent transactions with their amounts and dates.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date DESC LIMIT 10;","SELECT amount AS amount, transaction_date AS transaction_date
+LIMIT 10;",True,,True,True,True,31.1573,0.0943,31.2891,
+7,1,filtering,easy,Show the 10 most recent transactions with their amounts and dates.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date DESC LIMIT 10;","SELECT amount, transaction_date
 FROM transactions
 ORDER BY transaction_date DESC
-LIMIT 10;",True,,True,True,True,34.4465,0.0062,34.4876,
+LIMIT 10;",True,,True,True,True,15.9785,0.0068,16.0174,
 8,1,aggregation,medium,Show transaction count by status.,"SELECT status, COUNT(*) AS transaction_count FROM transactions GROUP BY status LIMIT 100;","SELECT status, COUNT(*) AS transaction_count
 FROM transactions
 GROUP BY status
-LIMIT 100;",True,,True,True,True,7.4314,0.0795,7.5447,
+LIMIT 100;",True,,True,True,True,16.1742,0.068,16.2892,
 9,1,aggregation,medium,Show total transaction amount by category.,"SELECT c.name AS category, SUM(t.amount) AS total_amount FROM transactions t JOIN categories c ON t.category_id = c.id GROUP BY c.name LIMIT 100;","SELECT c.name AS category, SUM(t.amount) AS total_amount
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
 GROUP BY c.name
-LIMIT 100;",True,,True,True,True,8.3037,0.1397,8.482,
+LIMIT 100;",True,,True,True,True,22.5005,0.1509,22.6833,
 10,1,aggregation,medium,Show average transaction amount by account type.,"SELECT a.account_type, AVG(t.amount) AS average_amount FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_type LIMIT 100;","SELECT a.account_type, AVG(t.amount) AS average_amount
 FROM transactions t
 JOIN accounts a ON t.account_id = a.id
 GROUP BY a.account_type
-LIMIT 100;",True,,True,True,True,22.2597,0.1348,22.4258,
+LIMIT 100;",True,,True,True,True,22.7849,0.1444,22.9584,
 11,1,aggregation,medium,Show transaction count by merchant country.,"SELECT m.country, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country LIMIT 100;","SELECT m.country, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 GROUP BY m.country
-LIMIT 100;",True,,True,True,True,18.737,0.1364,18.9065,
-12,1,aggregation,medium,Show total transaction amount by status.,"SELECT status, SUM(amount) AS total_amount FROM transactions GROUP BY status LIMIT 100;","SELECT status, SUM(amount) AS total_amount
+LIMIT 100;",True,,True,True,True,29.5454,0.1188,29.697,
+12,1,aggregation,medium,Show total transaction amount by status.,"SELECT status, SUM(amount) AS total_amount FROM transactions GROUP BY status LIMIT 100;","SELECT t.status, SUM(t.amount) AS total_amount
+FROM transactions AS t
+GROUP BY t.status
+LIMIT 100;",True,,True,True,True,20.196,0.1093,20.3361,
+13,1,aggregation,medium,Show minimum transaction amount by status.,"SELECT status, MIN(amount) AS minimum_amount FROM transactions GROUP BY status LIMIT 100;","SELECT status, MIN(amount) AS min_amount
 FROM transactions
 GROUP BY status
-LIMIT 100;",True,,True,True,True,26.287,0.0886,26.4191,
-13,1,aggregation,medium,Show minimum transaction amount by status.,"SELECT status, MIN(amount) AS minimum_amount FROM transactions GROUP BY status LIMIT 100;","SELECT t.status, MIN(t.amount) AS minimum_amount
-FROM transactions t
-GROUP BY t.status
-LIMIT 100;",True,,True,True,True,30.1123,0.0913,30.2383,
+LIMIT 100;",True,,True,True,True,21.0851,0.0917,21.2064,
 14,1,aggregation,medium,Show maximum transaction amount by status.,"SELECT status, MAX(amount) AS maximum_amount FROM transactions GROUP BY status LIMIT 100;","SELECT status, MAX(amount) AS max_amount
 FROM transactions
 GROUP BY status
-LIMIT 100;",True,,True,True,False,54.5122,0.0997,54.6447,
-15,1,aggregation,medium,How many distinct accounts have made transactions?,SELECT COUNT(DISTINCT account_id) AS account_count FROM transactions LIMIT 100;,"SELECT COUNT(DISTINCT account_id) AS account_count
-FROM transactions
-LIMIT 100;",True,,True,True,True,24.3671,0.0933,24.5051,
+LIMIT 100;",True,,True,True,True,30.208,0.0938,30.3329,
+15,1,aggregation,medium,How many distinct accounts have made transactions?,SELECT COUNT(DISTINCT account_id) AS account_count FROM transactions LIMIT 100;,SELECT COUNT(DISTINCT account_id) AS distinct_account_count FROM transactions LIMIT 100;,True,,True,True,True,21.8282,0.0797,21.9408,
 16,1,joins,medium,Show the 10 merchants with the highest transaction counts.,"SELECT m.name AS merchant, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.name ORDER BY transaction_count DESC LIMIT 10;","SELECT m.name AS merchant, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 GROUP BY m.name
 ORDER BY transaction_count DESC
-LIMIT 10;",True,,True,True,True,10.9632,0.134,11.1367,
-17,1,joins,medium,Show transaction amounts with their merchant names for the 10 largest transactions.,"SELECT m.name AS merchant, t.amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id ORDER BY t.amount DESC LIMIT 10;","SELECT t.amount AS amount, m.name AS merchant
+LIMIT 10;",True,,True,True,True,43.4933,0.1197,43.6436,
+17,1,joins,medium,Show transaction amounts with their merchant names for the 10 largest transactions.,"SELECT m.name AS merchant, t.amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id ORDER BY t.amount DESC LIMIT 10;","SELECT t.amount, m.name AS merchant
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 ORDER BY t.amount DESC
-LIMIT 10;",True,,True,True,True,16.1541,0.1204,16.307,
-18,1,joins,medium,Show transaction amounts with their category names for the 10 largest transactions.,"SELECT c.name AS category, t.amount FROM transactions t JOIN categories c ON t.category_id = c.id ORDER BY t.amount DESC LIMIT 10;","SELECT t.amount AS amount, c.name AS category
+LIMIT 10;",True,,True,True,True,23.2374,0.1291,23.3972,
+18,1,joins,medium,Show transaction amounts with their category names for the 10 largest transactions.,"SELECT c.name AS category, t.amount FROM transactions t JOIN categories c ON t.category_id = c.id ORDER BY t.amount DESC LIMIT 10;","SELECT t.amount, c.name AS category
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
 ORDER BY t.amount DESC
-LIMIT 10;",True,,True,True,True,53.7247,0.1284,53.8858,
+LIMIT 10;",True,,True,True,True,19.7668,0.1257,19.9241,
 19,1,joins,medium,Show the number of transactions for each account type.,"SELECT a.account_type, COUNT(*) AS transaction_count FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_type LIMIT 100;","SELECT a.account_type, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN accounts a ON t.account_id = a.id
 GROUP BY a.account_type
-LIMIT 100;",True,,True,True,True,27.7279,0.0957,27.8583,
-20,1,joins,medium,Show total transaction amount for each merchant.,"SELECT m.name AS merchant, SUM(t.amount) AS total_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.name LIMIT 100;","SELECT m.name AS merchant, SUM(t.amount) AS total_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.name LIMIT 100;",True,,True,True,True,30.3965,0.1618,30.5955,
+LIMIT 100;",True,,True,True,True,29.7971,0.0888,29.9212,
+20,1,joins,medium,Show total transaction amount for each merchant.,"SELECT m.name AS merchant, SUM(t.amount) AS total_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.name LIMIT 100;","SELECT m.name AS merchant, SUM(t.amount) AS total_amount
+FROM transactions t
+JOIN merchants m ON t.merchant_id = m.id
+GROUP BY m.name
+LIMIT 100;",True,,True,True,True,17.0297,0.1545,17.2178,
 21,1,joins,medium,Show transaction count for each category.,"SELECT c.name AS category, COUNT(*) AS transaction_count FROM transactions t JOIN categories c ON t.category_id = c.id GROUP BY c.name LIMIT 100;","SELECT c.name AS category, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
 GROUP BY c.name
-LIMIT 100;",True,,True,True,True,16.0376,0.1072,16.1835,
-22,1,joins,medium,Show the 10 accounts with the highest total transaction amounts.,"SELECT a.account_number, SUM(t.amount) AS total_amount FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_number ORDER BY total_amount DESC LIMIT 10;","SELECT a.account_number AS account, SUM(t.amount) AS total_amount
-FROM transactions t
-JOIN accounts a ON t.account_id = a.id
+LIMIT 100;",True,,True,True,True,30.7997,0.1358,30.9654,
+22,1,joins,medium,Show the 10 accounts with the highest total transaction amounts.,"SELECT a.account_number, SUM(t.amount) AS total_amount FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_number ORDER BY total_amount DESC LIMIT 10;","SELECT a.account_number, SUM(t.amount) AS total_amount
+FROM accounts a
+JOIN transactions t ON a.id = t.account_id
 GROUP BY a.account_number
 ORDER BY total_amount DESC
-LIMIT 10;",True,,True,True,False,45.5329,0.1496,45.7168,
-23,1,joins,medium,Show transaction count by merchant country and status.,"SELECT m.country, t.status, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country, t.status LIMIT 100;","SELECT m.country, t.status, COUNT(*) AS transaction_count
+LIMIT 10;",True,,True,True,True,37.113,0.1415,37.2883,
+23,1,joins,medium,Show transaction count by merchant country and status.,"SELECT m.country, t.status, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country, t.status LIMIT 100;","SELECT m.country AS country, t.status AS status, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 GROUP BY m.country, t.status
-LIMIT 100;",True,,True,True,True,47.0867,0.1283,47.2401,
-24,1,joins,medium,Show average transaction amount by merchant country.,"SELECT m.country, AVG(t.amount) AS average_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country LIMIT 100;","SELECT m.country, AVG(t.amount) AS average_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country LIMIT 100;",True,,True,True,True,32.7465,0.1361,32.9134,
-25,1,filtering,easy,Show the 10 transactions with amounts greater than 500.,"SELECT amount, transaction_date FROM transactions WHERE amount > 500 ORDER BY amount DESC LIMIT 10;","SELECT amount, transaction_date
+LIMIT 100;",True,,True,True,True,35.6099,0.1317,35.773,
+24,1,joins,medium,Show average transaction amount by merchant country.,"SELECT m.country, AVG(t.amount) AS average_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country LIMIT 100;","SELECT m.country AS merchant_country, AVG(t.amount) AS average_amount
 FROM transactions t
-WHERE amount > 500
-ORDER BY amount DESC
-LIMIT 10;",True,,True,True,True,47.7462,0.0561,47.8354,
-26,1,filtering,easy,Show the 10 transactions with amounts less than 10.,"SELECT amount, transaction_date FROM transactions WHERE amount < 10 ORDER BY amount ASC LIMIT 10;","SELECT amount, transaction_date
-FROM transactions
+JOIN merchants m ON t.merchant_id = m.id
+GROUP BY m.country
+LIMIT 100;",True,,True,True,True,24.3612,0.1453,24.5412,
+25,1,filtering,easy,Show the 10 transactions with amounts greater than 500.,"SELECT amount, transaction_date FROM transactions WHERE amount > 500 ORDER BY amount DESC LIMIT 10;","SELECT t.amount, t.transaction_date
+FROM transactions t
+WHERE t.amount > 500
+ORDER BY t.amount DESC
+LIMIT 10;",True,,True,True,True,35.6179,0.0814,35.7316,
+26,1,filtering,easy,"Show the 10 transactions with amounts less than 10, ordered by amount ascending and transaction date ascending.","SELECT amount, transaction_date FROM transactions WHERE amount < 10 ORDER BY amount ASC, transaction_date ASC LIMIT 10;","SELECT amount, transaction_date
+FROM transactions t
 WHERE amount < 10
-LIMIT 10",True,,True,True,False,142.9504,0.0069,142.9943,
-27,1,filtering,medium,Show transaction counts for each status where the count is greater than 100.,"SELECT status, COUNT(*) AS transaction_count FROM transactions GROUP BY status HAVING COUNT(*) > 100 LIMIT 100;","SELECT status, COUNT(*) AS transaction_count
+ORDER BY amount ASC, transaction_date ASC
+LIMIT 10;",True,,True,True,True,10.1825,0.0639,10.2788,
+27,1,filtering,medium,Show transaction counts for each status where the count is greater than 100.,"SELECT status, COUNT(*) AS transaction_count FROM transactions GROUP BY status HAVING COUNT(*) > 100 LIMIT 100;","SELECT t.status, COUNT(*) AS transaction_count
 FROM transactions t
 GROUP BY t.status
 HAVING COUNT(*) > 100
-LIMIT 100;",True,,True,True,True,37.8101,0.0786,37.9251,
-28,1,filtering,medium,Show the 10 transactions with the highest amounts among fraudulent transactions.,"SELECT amount, transaction_date FROM transactions WHERE status = 'fraud' ORDER BY amount DESC LIMIT 10;","SELECT t.amount AS amount, t.transaction_date AS transaction_date
+LIMIT 100;",True,,True,True,True,23.3339,0.0743,23.4404,
+28,1,filtering,medium,Show the 10 transactions with the highest amounts among fraudulent transactions.,"SELECT amount, transaction_date FROM transactions WHERE status = 'fraud' ORDER BY amount DESC LIMIT 10;","SELECT amount, transaction_date
+FROM transactions
+WHERE status = 'fraud'
+ORDER BY amount DESC
+LIMIT 10;",True,,True,True,True,27.7249,0.0436,27.8035,
+29,1,filtering,medium,Show the 10 largest legitimate transactions.,"SELECT amount, transaction_date FROM transactions WHERE status = 'legitimate' ORDER BY amount DESC LIMIT 10;","SELECT amount, transaction_date
 FROM transactions t
-WHERE t.status = 'fraudulent'
-ORDER BY t.amount DESC
-LIMIT 10;",True,,True,True,False,36.391,0.0399,36.4662,
-29,1,filtering,medium,Show the 10 largest legitimate transactions.,"SELECT amount, transaction_date FROM transactions WHERE status = 'legitimate' ORDER BY amount DESC LIMIT 10;","SELECT amount AS amount, transaction_date AS transaction_date FROM transactions ORDER BY amount DESC LIMIT 10;",True,,True,True,True,41.2421,0.0913,41.3652,
+WHERE status = 'legitimate'
+ORDER BY amount DESC
+LIMIT 10;",True,,True,True,True,27.2144,0.0961,27.3418,
 30,1,filtering,medium,Show transaction count by category for fraudulent transactions.,"SELECT c.name AS category, COUNT(*) AS fraud_count FROM transactions t JOIN categories c ON t.category_id = c.id WHERE t.status = 'fraud' GROUP BY c.name LIMIT 100;","SELECT c.name AS category, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
-WHERE t.status = 'fraudulent'
+WHERE t.status = 'fraud'
 GROUP BY c.name
-LIMIT 100;",True,,True,True,False,38.7475,0.0495,38.8346,
-31,1,date_analysis,medium,Show the earliest 10 transactions by transaction date.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date ASC LIMIT 10;","SELECT t.transaction_date, t.amount FROM transactions t ORDER BY t.transaction_date ASC LIMIT 10;",True,,True,True,True,97.2899,0.0062,97.3306,
-32,1,date_analysis,medium,Show the 10 transactions with the latest transaction dates.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date DESC LIMIT 10;","SELECT id, amount, transaction_date
-FROM transactions
-ORDER BY transaction_date DESC
-LIMIT 10;",True,,True,True,False,3.8959,0.0059,3.9311,
-33,1,date_analysis,medium,Show transaction count by year.,"SELECT EXTRACT(YEAR FROM transaction_date) AS transaction_year, COUNT(*) AS transaction_count FROM transactions GROUP BY EXTRACT(YEAR FROM transaction_date) ORDER BY transaction_year LIMIT 100;","SELECT EXTRACT(YEAR FROM t.transaction_date) AS year, COUNT(*) AS transaction_count
+LIMIT 100;",True,,True,True,True,12.9848,0.0447,13.0661,
+31,1,date_analysis,medium,Show the amount and transaction date for the 10 earliest transactions.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date ASC LIMIT 10;","SELECT amount, transaction_date
 FROM transactions t
-GROUP BY EXTRACT(YEAR FROM t.transaction_date)
-LIMIT 100;",True,,True,True,False,50.3968,0.177,50.608,
-34,1,date_analysis,medium,Show total transaction amount by year.,"SELECT EXTRACT(YEAR FROM transaction_date) AS transaction_year, SUM(amount) AS total_amount FROM transactions GROUP BY EXTRACT(YEAR FROM transaction_date) ORDER BY transaction_year LIMIT 100;","SELECT EXTRACT(YEAR FROM t.transaction_date) AS year, SUM(t.amount) AS total_amount
-FROM transactions t
-GROUP BY year
-LIMIT 100;",True,,True,True,False,19.7157,0.29,20.0424,
-35,1,date_analysis,medium,Show average transaction amount by month of the year.,"SELECT EXTRACT(MONTH FROM transaction_date) AS transaction_month, AVG(amount) AS average_amount FROM transactions GROUP BY EXTRACT(MONTH FROM transaction_date) ORDER BY transaction_month LIMIT 100;","SELECT EXTRACT(MONTH FROM t.transaction_date) AS month, AVG(t.amount) AS average_amount
+ORDER BY transaction_date ASC
+LIMIT 10;",True,,True,True,True,8.5875,0.006,8.6256,
+32,1,date_analysis,medium,Show the 10 transactions with the latest transaction dates.,"SELECT amount, transaction_date FROM transactions ORDER BY transaction_date DESC LIMIT 10;",SELECT transaction_date FROM transactions ORDER BY transaction_date DESC LIMIT 10;,True,,True,True,False,83.1699,0.005,83.2086,
+33,1,date_analysis,medium,Show transaction count by year.,"SELECT EXTRACT(YEAR FROM transaction_date) AS transaction_year, COUNT(*) AS transaction_count FROM transactions GROUP BY EXTRACT(YEAR FROM transaction_date) ORDER BY transaction_year LIMIT 100;","SELECT EXTRACT(YEAR FROM t.transaction_date) AS transaction_year, COUNT(*) AS transaction_count FROM transactions t GROUP BY EXTRACT(YEAR FROM t.transaction_date) ORDER BY transaction_year ASC LIMIT 100;",True,,True,True,True,30.57,0.1961,30.7938,
+34,1,date_analysis,medium,Show total transaction amount by year.,"SELECT EXTRACT(YEAR FROM transaction_date) AS transaction_year, SUM(amount) AS total_amount FROM transactions GROUP BY EXTRACT(YEAR FROM transaction_date) ORDER BY transaction_year LIMIT 100;","SELECT EXTRACT(YEAR FROM transaction_date) AS transaction_year, SUM(amount) AS total_amount FROM transactions GROUP BY EXTRACT(YEAR FROM transaction_date) ORDER BY transaction_year ASC LIMIT 100;",True,,True,True,True,35.5719,0.253,35.8636,
+35,1,date_analysis,medium,Show average transaction amount by month of the year.,"SELECT EXTRACT(MONTH FROM transaction_date) AS transaction_month, AVG(amount) AS average_amount FROM transactions GROUP BY EXTRACT(MONTH FROM transaction_date) ORDER BY transaction_month LIMIT 100;","SELECT EXTRACT(MONTH FROM t.transaction_date) AS transaction_month,
+       AVG(t.amount) AS average_amount
 FROM transactions t
 GROUP BY EXTRACT(MONTH FROM t.transaction_date)
-ORDER BY month
-LIMIT 100;",True,,True,True,False,38.6103,0.3529,39.0209,
+ORDER BY transaction_month ASC
+LIMIT 100;",True,,True,True,True,16.0906,0.309,16.4327,
 36,1,fraud_analysis,medium,Show the number of fraudulent and legitimate transactions.,"SELECT status, COUNT(*) AS transaction_count FROM transactions WHERE status IN ('fraud', 'legitimate') GROUP BY status LIMIT 100;","SELECT status, COUNT(*) AS transaction_count
 FROM transactions
-WHERE status IN ('fraudulent', 'legitimate')
+WHERE status IN ('fraud', 'legitimate')
 GROUP BY status
-LIMIT 100;",True,,True,True,False,94.8517,0.1338,95.0271,
-37,1,fraud_analysis,medium,Show the total amount of fraudulent transactions.,SELECT SUM(amount) AS fraud_amount FROM transactions WHERE status = 'fraud' LIMIT 100;,"SELECT SUM(t.amount) AS total_amount
+LIMIT 100;",True,,True,True,True,12.5651,0.0921,12.6897,
+37,1,fraud_analysis,medium,Show the total amount of fraudulent transactions.,SELECT SUM(amount) AS fraud_amount FROM transactions WHERE status = 'fraud' LIMIT 100;,"SELECT SUM(t.amount) AS total_fraud_amount
 FROM transactions t
-WHERE t.status = 'fraudulent'
-LIMIT 100;",True,,True,True,False,42.3389,0.0457,42.4414,
-38,1,fraud_analysis,medium,Show the average amount of fraudulent transactions.,SELECT AVG(amount) AS average_fraud_amount FROM transactions WHERE status = 'fraud' LIMIT 100;,SELECT AVG(t.amount) AS average_amount FROM transactions t WHERE t.status = 'fraud' LIMIT 100;,True,,True,True,False,58.0422,0.0408,58.118,
-39,1,fraud_analysis,medium,Show fraud transaction counts by merchant.,"SELECT m.name AS merchant, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.name ORDER BY fraud_count DESC LIMIT 100;","SELECT m.name AS merchant, COUNT(*) AS transaction_count
+WHERE t.status = 'fraud'
+LIMIT 100;",True,,True,True,True,11.4635,0.0427,11.5404,
+38,1,fraud_analysis,medium,Show the average amount of fraudulent transactions.,SELECT AVG(amount) AS average_fraud_amount FROM transactions WHERE status = 'fraud' LIMIT 100;,"SELECT AVG(t.amount) AS average_amount
+FROM transactions t
+WHERE t.status = 'fraud'
+LIMIT 100;",True,,True,True,True,13.8455,0.0439,13.9235,
+39,1,fraud_analysis,medium,"Show fraud transaction counts by merchant, ordered from highest to lowest count.","SELECT m.name AS merchant, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.name ORDER BY fraud_count DESC LIMIT 100;","SELECT m.name AS merchant, COUNT(*) AS fraud_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 WHERE t.status = 'fraud'
 GROUP BY m.name
-LIMIT 100;",True,,True,True,False,42.8201,0.0472,42.9199,
-40,1,fraud_analysis,medium,Show total fraudulent transaction amount by category.,"SELECT c.name AS category, SUM(t.amount) AS fraud_amount FROM transactions t JOIN categories c ON t.category_id = c.id WHERE t.status = 'fraud' GROUP BY c.name LIMIT 100;","SELECT c.name AS category, SUM(t.amount) AS total_amount
+ORDER BY fraud_count DESC
+LIMIT 100;",True,,True,True,True,19.5759,0.0415,19.6533,
+40,1,fraud_analysis,medium,Show total fraudulent transaction amount by category.,"SELECT c.name AS category, SUM(t.amount) AS fraud_amount FROM transactions t JOIN categories c ON t.category_id = c.id WHERE t.status = 'fraud' GROUP BY c.name LIMIT 100;","SELECT c.name AS category, SUM(t.amount) AS fraud_amount
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
-WHERE t.status = 'fraudulent'
+WHERE t.status = 'fraud'
 GROUP BY c.name
-LIMIT 100;",True,,True,True,False,81.5118,0.0421,81.5885,
+LIMIT 100;",True,,True,True,True,11.0848,0.0385,11.155,
 41,1,fraud_analysis,medium,Show fraud transaction count by account type.,"SELECT a.account_type, COUNT(*) AS fraud_count FROM transactions t JOIN accounts a ON t.account_id = a.id WHERE t.status = 'fraud' GROUP BY a.account_type LIMIT 100;","SELECT a.account_type, COUNT(*) AS fraud_transaction_count
 FROM transactions t
 JOIN accounts a ON t.account_id = a.id
 WHERE t.status = 'fraud'
 GROUP BY a.account_type
-LIMIT 100;",True,,True,True,False,29.6666,0.0429,29.7358,
-42,1,fraud_analysis,medium,Show fraud transaction counts by merchant country.,"SELECT m.country, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.country LIMIT 100;","SELECT m.country, COUNT(*) AS fraud_transaction_count
+LIMIT 100;",True,,True,True,True,10.9059,0.0447,10.9839,
+42,1,fraud_analysis,medium,Show fraud transaction counts by merchant country.,"SELECT m.country, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.country LIMIT 100;","SELECT m.country, COUNT(*) AS fraud_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
+WHERE t.status = 'fraud'
 GROUP BY m.country
-LIMIT 100;",True,,True,True,False,90.7752,0.1026,90.9144,
+LIMIT 100;",True,,True,True,True,13.7441,0.0538,13.8412,
 43,1,complex,hard,Show the top 10 merchants by total transaction amount.,"SELECT m.name AS merchant, SUM(t.amount) AS total_amount FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.name ORDER BY total_amount DESC LIMIT 10;","SELECT m.name AS merchant, SUM(t.amount) AS total_amount
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 GROUP BY m.name
 ORDER BY total_amount DESC
-LIMIT 10;",True,,True,True,True,18.5234,0.1528,18.7092,
+LIMIT 10;",True,,True,True,True,3.4338,0.1759,3.6432,
 44,1,complex,hard,Show the top 10 categories by transaction count.,"SELECT c.name AS category, COUNT(*) AS transaction_count FROM transactions t JOIN categories c ON t.category_id = c.id GROUP BY c.name ORDER BY transaction_count DESC LIMIT 10;","SELECT c.name AS category, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
 GROUP BY c.name
 ORDER BY transaction_count DESC
-LIMIT 10;",True,,True,True,True,15.2771,0.1091,15.4233,
+LIMIT 10;",True,,True,True,True,18.9251,0.1129,19.073,
 45,1,complex,hard,Show the top 10 account types by total transaction amount.,"SELECT a.account_type, SUM(t.amount) AS total_amount FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_type ORDER BY total_amount DESC LIMIT 10;","SELECT a.account_type, SUM(t.amount) AS total_amount
 FROM transactions t
 JOIN accounts a ON t.account_id = a.id
 GROUP BY a.account_type
 ORDER BY total_amount DESC
-LIMIT 10;",True,,True,True,True,83.6691,0.1241,83.8279,
-46,1,complex,hard,Show merchant countries with more than 100 transactions.,"SELECT m.country, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country HAVING COUNT(*) > 100 ORDER BY transaction_count DESC LIMIT 100;","SELECT m.country AS country, COUNT(*) AS transaction_count
+LIMIT 10;",True,,True,True,True,11.5805,0.1392,11.7557,
+46,1,complex,hard,Show merchant countries with more than 100 transactions.,"SELECT m.country, COUNT(*) AS transaction_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id GROUP BY m.country HAVING COUNT(*) > 100 ORDER BY transaction_count DESC LIMIT 100;","SELECT m.country, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
 GROUP BY m.country
 HAVING COUNT(*) > 100
-LIMIT 100;",True,,True,True,True,43.412,0.105,43.5526,
+LIMIT 100;",True,,True,True,True,21.4301,0.102,21.5634,
 47,1,complex,hard,Show categories with an average transaction amount greater than 100.,"SELECT c.name AS category, AVG(t.amount) AS average_amount FROM transactions t JOIN categories c ON t.category_id = c.id GROUP BY c.name HAVING AVG(t.amount) > 100 ORDER BY average_amount DESC LIMIT 100;","SELECT c.name AS category, AVG(t.amount) AS average_amount
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
 GROUP BY c.name
 HAVING AVG(t.amount) > 100
-LIMIT 100;",True,,True,True,True,11.7491,0.1392,11.9243,
-48,1,complex,hard,Show the top 10 merchants by fraudulent transaction count.,"SELECT m.name AS merchant, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.name ORDER BY fraud_count DESC LIMIT 10;","SELECT m.name AS merchant, COUNT(*) AS transaction_count
+LIMIT 100;",True,,True,True,True,16.2368,0.1313,16.4007,
+48,1,complex,hard,Show the top 10 merchants by fraudulent transaction count.,"SELECT m.name AS merchant, COUNT(*) AS fraud_count FROM transactions t JOIN merchants m ON t.merchant_id = m.id WHERE t.status = 'fraud' GROUP BY m.name ORDER BY fraud_count DESC LIMIT 10;","SELECT m.name AS merchant, COUNT(*) AS fraud_count
 FROM transactions t
 JOIN merchants m ON t.merchant_id = m.id
-WHERE t.status = 'fraudulent'
+WHERE t.status = 'fraud'
 GROUP BY m.name
-ORDER BY transaction_count DESC
-LIMIT 10;",True,,True,True,False,65.7843,0.0616,65.8821,
-49,1,complex,hard,Show account types with more than 1000 transactions.,"SELECT a.account_type, COUNT(*) AS transaction_count FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_type HAVING COUNT(*) > 1000 ORDER BY transaction_count DESC LIMIT 100;","SELECT a.account_type AS account_type, COUNT(*) AS transaction_count
+ORDER BY fraud_count DESC
+LIMIT 10;",True,,True,True,True,7.6187,0.0416,7.6913,
+49,1,complex,hard,Show account types with more than 1000 transactions.,"SELECT a.account_type, COUNT(*) AS transaction_count FROM transactions t JOIN accounts a ON t.account_id = a.id GROUP BY a.account_type HAVING COUNT(*) > 1000 ORDER BY transaction_count DESC LIMIT 100;","SELECT a.account_type, COUNT(*) AS transaction_count
 FROM transactions t
 JOIN accounts a ON t.account_id = a.id
 GROUP BY a.account_type
 HAVING COUNT(*) > 1000
-LIMIT 100;",True,,True,True,True,40.6374,0.1088,40.7846,
-50,1,complex,hard,Show the top 10 categories by total fraudulent transaction amount.,"SELECT c.name AS category, SUM(t.amount) AS fraud_amount FROM transactions t JOIN categories c ON t.category_id = c.id WHERE t.status = 'fraud' GROUP BY c.name ORDER BY fraud_amount DESC LIMIT 10;","SELECT c.name AS category, SUM(t.amount) AS total_fraudulent_amount
+LIMIT 100;",True,,True,True,True,28.6543,0.1071,28.7953,
+50,1,complex,hard,Show the top 10 categories by total fraudulent transaction amount.,"SELECT c.name AS category, SUM(t.amount) AS fraud_amount FROM transactions t JOIN categories c ON t.category_id = c.id WHERE t.status = 'fraud' GROUP BY c.name ORDER BY fraud_amount DESC LIMIT 10;","SELECT c.name AS category, SUM(t.amount) AS fraud_amount
 FROM transactions t
 JOIN categories c ON t.category_id = c.id
-WHERE t.status = 'fraudulent'
+WHERE t.status = 'fraud'
 GROUP BY c.name
-ORDER BY total_fraudulent_amount DESC
-LIMIT 10;",True,,True,True,False,38.4221,0.0477,38.5031,
+ORDER BY fraud_amount DESC
+LIMIT 10;",True,,True,True,True,17.8129,0.0501,17.8952,
