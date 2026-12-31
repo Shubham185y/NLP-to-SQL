@@ -1,18 +1,30 @@
+
 # Python-generated files
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 
-# Virtual environments
-.venv
+# Python virtual environments
+.venv/
+venv/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+frontend/build/
+
+# TypeScript build information
+*.tsbuildinfo
 
 # Testing and development caches
 .pytest_cache/
@@ -20,6 +32,7 @@ wheels/
 .ruff_cache/
 .coverage
 htmlcov/
+coverage/
 
 # IDE and editor files
 .vscode/
@@ -34,9 +47,5 @@ desktop.ini
 *.log
 import_error.txt
 
-# Local data files
-data/*.csv
-
-# Dataset files (raw and processed)
+# Local datasets
 data/
-

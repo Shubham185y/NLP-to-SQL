@@ -7,16 +7,10 @@ from sqlalchemy import create_engine
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+ADMIN_DATABASE_URL = os.getenv("ADMIN_DATABASE_URL")
 
-if not DATABASE_URL:
-    raise ValueError("DATABASE_URL is not configured.")
-
-ADMIN_DATABASE_URL = DATABASE_URL.replace(
-    "nl2sql_readonly:readonly_password",
-    "nl2sql_user:nl2sql_password",
-)
-
+if not ADMIN_DATABASE_URL:
+    raise ValueError("ADMIN_DATABASE_URL is not configured.")
 engine = create_engine(ADMIN_DATABASE_URL)
 
 DATA_PATH = Path("data/processed")

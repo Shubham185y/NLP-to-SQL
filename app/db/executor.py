@@ -12,10 +12,10 @@ def execute_query(sql: str) -> list[dict]:
     if not is_valid:
         raise ValueError(f"SQL validation failed: {message}")
 
-    with engine.connect() as connection:
-        with connection.begin():
-            connection.exec_driver_sql("SET TRANSACTION READ ONLY")
-            connection.execute(text("SET LOCAL statement_timeout = '5s'"))
+    with engine.connect() as connection, connection.begin():
+        connection.exec_driver_sql("SET TRANSACTION READ ONLY")
+        connection.execute(text("SET LOCAL statement_timeout = '5s'"))
+
         explain_result = connection.execute(text(f"EXPLAIN (FORMAT JSON) {sql}"))
 
         query_plan = explain_result.scalar_one()
@@ -25,7 +25,6 @@ def execute_query(sql: str) -> list[dict]:
             raise ValueError(f"Query is too expensive. Estimated cost: {total_cost}")
 
         result = connection.execute(text(sql))
-
         rows = [dict(row) for row in result.mappings().all()]
 
     return rows
