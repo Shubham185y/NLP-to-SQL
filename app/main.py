@@ -16,7 +16,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://nlp2sql-sandy.vercel.app/",
+        "https://nlp2sql-sandy.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
